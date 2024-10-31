@@ -3,6 +3,20 @@
 > [!IMPORTANT]
 > C++ knowledge is a must, and this cannot be used without C++.
 
+## Notes
+Each Character exposes it's Movement component to blueprint. If you are using more than one provided Character class, or if you are exposing a derived movement component, you should remove the parts of the `UPROPERTY` macro that expose it to blueprint to avoid issues in the editor when opening your character blueprint; exposing multiple means the engine displays multiple regardless of inheritance and this spams the detail panel with the same movement component under multiple names and causes serious slow-downs.
+
+Example:
+```cpp
+// Change this:
+UPROPERTY(Category=Character, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = "true"))
+TObjectPtr<UProneMovement> ProneMovement;
+
+// To this:
+UPROPERTY()
+TObjectPtr<UProneMovement> ProneMovement;
+```
+
 ## How to Use
 Because each ability is a combination of `UCharacterMovementComponent` and `ACharacter` you will need to modify the plugin to inherit the abilities you want for your project. I recommend forking this repository to do that, so you can still pull in any future commits.
 
