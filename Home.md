@@ -1,7 +1,8 @@
 # Overview <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> C++ knowledge is a must, and this cannot be used without C++.
+> C++ knowledge is a must
+> <br>Predicted Movement cannot be used without C++.
 
 ## Notes
 Each Character exposes it's Movement component to blueprint. If you are using more than one provided Character class, or if you are exposing a derived movement component, you should remove the parts of the `UPROPERTY` macro that expose it to blueprint to avoid issues in the editor when opening your character blueprint; exposing multiple means the engine displays multiple regardless of inheritance and this spams the detail panel with the same movement component under multiple names and causes serious slow-downs.
