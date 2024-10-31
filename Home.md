@@ -1,5 +1,8 @@
 # Overview <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
+> [IMPORTANT]
+> C++ knowledge is a must, and this cannot be used without C++.
+
 ## How to Use
 Because each ability is a combination of `UCharacterMovementComponent` and `ACharacter` you will need to modify the plugin to inherit the abilities you want for your project. I recommend forking this repository to do that, so you can still pull in any future commits.
 
