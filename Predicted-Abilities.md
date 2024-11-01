@@ -34,6 +34,12 @@ Better yet, add accessors from your Character and perhaps a broadcast event for 
 
 This solution is provided by Cedric 'eXi' Neukirchen and has been repurposed for net predicted Stamina.
 
+# Modifiers
+
+TODO!
+
+Can use enum or gameplay tags for levels TODO
+
 # Strafe
 
 Strafe is a shell intended for changing to and from a strafing state, however the actual implementation of
