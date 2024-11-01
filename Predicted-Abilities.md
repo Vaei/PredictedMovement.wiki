@@ -52,7 +52,7 @@ int32 AModifierCharacter::GetNumBoostsByLevel(EBoost BoostLevel) const
 }
 ```
 
-TODO can use for single activation only without levels
+TODO can use for single activation only without levels but better to use compressed flags set MaxModifiers to 0 TODO
 
 # Strafe
 
