@@ -2,6 +2,9 @@
 
 # TODO External vs Predicted
 
+# TODO Enum Level vs FGameplayTag Level
+
+![image](https://github.com/user-attachments/assets/c0d57644-79be-4d0d-ad1d-91496e906e3e)
 
 
 # TODO
