@@ -52,6 +52,8 @@ int32 AModifierCharacter::GetNumBoostsByLevel(EBoost BoostLevel) const
 }
 ```
 
+TODO can use for single activation only without levels
+
 # Strafe
 
 Strafe is a shell intended for changing to and from a strafing state, however the actual implementation of
