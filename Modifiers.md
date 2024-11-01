@@ -1,5 +1,11 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
+# TODO External vs Predicted
+
+
+
+# TODO
+
 TODO!
 
 You can use an enum instead of gameplay tags for levels. This requires some restructuring but is easy to achieve. It is likely to be more performant than doing gameplay tag look-ups, and can prevent designers arbitrarily adding more levels without proper consultation.
