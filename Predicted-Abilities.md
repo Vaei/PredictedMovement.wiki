@@ -38,7 +38,16 @@ This solution is provided by Cedric 'eXi' Neukirchen and has been repurposed for
 
 TODO!
 
-Can use enum or gameplay tags for levels TODO
+You can use an enum instead of gameplay tags for levels
+
+Cast to and from uint8 like so:
+
+```cpp
+int32 AModifierCharacter::GetNumBoostsByLevel(EBoost BoostLevel) const
+{
+	return ModifierMovement ? ModifierMovement->Boost.GetNumModifiersByLevel(static_cast<uint8>(BoostLevel)) : 0;
+}
+```
 
 # Strafe
 
