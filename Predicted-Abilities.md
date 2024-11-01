@@ -43,6 +43,8 @@ TODO!
 
 You can use an enum instead of gameplay tags for levels. This requires some restructuring but is easy to achieve. It is likely to be more performant than doing gameplay tag look-ups, and can prevent designers arbitrarily adding more levels without proper consultation.
 
+The primary benefit of gameplay tags is these can be added and removed in BP, whereas enum options cannot be.
+
 Declare an enum for your levels. Add separate movement attributes for each enum instead of the TMap<FGameplayTag, float>. Feel free to remove the `FGameplayTagContainer` with Levels assigned as well.
 
 Every function in `AModifierCharacter` that takes an `FGameplayTag Level` should be converted to `EMyEnum Level` and then cast to and from uint8 like so:
