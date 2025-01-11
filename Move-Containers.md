@@ -6,7 +6,7 @@ Move Containers allow sending complex and varied data through the prediction sys
 
 ## Move Containers vs. Compressed Flags
 
-Compressed Flags back various booleans into a single `uint8` which makes them very cheap.
+Compressed Flags pack various booleans into a single `uint8` which makes them very cheap.
 
 For a sprint ability that has an on/off state, compressed flags is the correct use-case.
 
