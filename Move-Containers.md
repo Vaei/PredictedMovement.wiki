@@ -15,13 +15,16 @@ But what about a sprint ability with multiple levels of sprinting? At the very l
 ## How to use Move Containers
 
 > [!TIP]
-> For a 1:1 replacement of Compressed Flags with Move Containers check the `sprint_containers` [branch found here](https://github.com/Vaei/PredictedMovement/tree/sprint_containers)
+> For a 1:1 replacement of Compressed Flags with Move Containers check the [`sprint_containers` branch found here](https://github.com/Vaei/PredictedMovement/tree/sprint_containers)
 
 Where we use `GetCompressedFlags()`, we now use `FCharacterNetworkMoveData::ClientFillNetworkMoveData()`
 This is where the _client_ packs the inputs (e.g. `bWantsToSprint`) for sending to the _server_, and there is a matching required `Serialize()` function as well.
 
-Where we use `UpdateFromCompressedFlags()`, we now use `UCharacterMovementComponent::ServerMove_PerformMovement()` (`Super` should occur **after** your code!)
+Where we use `UpdateFromCompressedFlags()`, we now use `UCharacterMovementComponent::ServerMove_PerformMovement()`
 This is where the _server_ unpacks the inputs that was sent from the _client_
+
+> [!IMPORTANT]
+> `Super::ServerMove_PerformMovement()` must occur _after_ your code, otherwise it will complete the movement without your unpacked changes
 
 > [!NOTE]
 > So long as you replace these two functions, the remainder of the predicted movement code can be identical to using compressed flags!
