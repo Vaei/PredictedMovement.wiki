@@ -52,7 +52,7 @@ To counter that, we need to make sure to reset the state of the CMC back to the 
 > [!TIP]
 > You can test this by disabling `p.NetEnableMoveCombining`
 
-### Can Combine With
+#### Can Combine With
 
 We can only combine moves if they will result in the same state as if both moves were processed individually, because the `AutonomousProxy` Client processes them individually prior to sending them to the server.
 
@@ -64,7 +64,7 @@ if (bWantsToSprint != SavedMove->bWantsToSprint)
 }
 ```
 
-### Set Initial Position
+#### Set Initial Position
 
 Override `UCharacterMovementComponent::SetInitialPosition()` and retrieve the value from our CMC to revert the saved move value back to this.
 
