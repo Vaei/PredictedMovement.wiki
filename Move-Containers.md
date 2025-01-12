@@ -17,14 +17,63 @@ But what about a sprint ability with multiple levels of sprinting? At the very l
 > [!TIP]
 > For a 1:1 replacement of Compressed Flags with Move Containers check the [`sprint_containers` branch found here](https://github.com/Vaei/PredictedMovement/tree/sprint_containers)
 
+### Send Client Data to Server
+
 Where we use `GetCompressedFlags()`, we now use `FCharacterNetworkMoveData::ClientFillNetworkMoveData()`
+
 This is where the _client_ packs the inputs (e.g. `bWantsToSprint`) for sending to the _server_, and there is a matching required `Serialize()` function as well.
 
+### Unpack Client Data on Server
+
 Where we use `UpdateFromCompressedFlags()`, we now use `UCharacterMovementComponent::ServerMove_PerformMovement()`
+
 This is where the _server_ unpacks the inputs that was sent from the _client_
 
 > [!IMPORTANT]
 > `Super::ServerMove_PerformMovement()` must occur _after_ your code, otherwise it will complete the movement without your unpacked changes
+
+### Move Combining
+
+> [!TIP]
+> This wasn't necessary with compressed flags because it is handled internally
+
+Here is an explanation of how move combining works, you can read this optionally.
+
+We combine moves for the purpose of reducing the number of moves sent to the server, especially when exceeding 60 fps (by default, see `ClientNetSendMoveDeltaTime`). By combining moves, we can send fewer moves, but still have the same outcome.
+
+If we didn't handle move combining, and then we used `OnStartSprint()` to modify our `Velocity` directly, it would de-sync if we exceed 60fps. This is where move combining kicks in and starts using Pending Moves instead.
+
+When combining moves, the `PendingMove` is passed into the `NewMove`. Locally, before sending a Move to the Server, the `AutonomousProxy` Client will already have processed the current `PendingMove` (it's only pending for being sent, not processed).
+
+Since combining will happen before processing a move, `PendingMove` might end up being processed twice; once last frame, and once as part of the new combined move.
+
+To counter that, we need to make sure to reset the state of the CMC back to the "InitialPosition" (state) it had before the `PendingMove` got processed.
+
+> [!TIP]
+> You can test this by disabling `p.NetEnableMoveCombining`
+
+### Can Combine With
+
+We can only combine moves if they will result in the same state as if both moves were processed individually, because the `AutonomousProxy` Client processes them individually prior to sending them to the server.
+
+Override `UCharacterMovementComponent::CanCombineWith()`. It might look like this:
+```cpp
+if (bWantsToSprint != SavedMove->bWantsToSprint)
+{
+	return false;
+}
+```
+
+### Set Initial Position
+
+Override `UCharacterMovementComponent::SetInitialPosition()` and retrieve the value from our CMC to revert the saved move value back to this.
+
+It might look like this:
+```cpp
+bWantsToSprint = Cast<ASprintCharacter>(C)->GetSprintCharacterMovement()->bWantsToSprint;
+```
+
+_This is a rewrite of the explanation provided by Cedric eXi_
 
 > [!NOTE]
 > So long as you replace these two functions, the remainder of the predicted movement code can be identical to using compressed flags!
