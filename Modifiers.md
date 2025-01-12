@@ -1,5 +1,9 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
+> [!IMPORTANT]
+> **MODIFIERS DO NOT EXIST YET AND ARE NOT READY**
+> <br>*This guide is not ready either, its just notes!*
+
 # TODO External vs Predicted
 
 # TODO Enum Level vs FGameplayTag Level
