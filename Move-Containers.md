@@ -76,7 +76,7 @@ bWantsToSprint = Cast<ASprintCharacter>(C)->GetSprintCharacterMovement()->bWants
 _This is a rewrite of the explanation provided by Cedric eXi_
 
 > [!NOTE]
-> So long as you replace these two functions, the remainder of the predicted movement code can be identical to using compressed flags!
+> So long as you replace these four functions, the remainder of the predicted movement code can be identical to using compressed flags!
 
 ## What else can Move Containers do?
 
