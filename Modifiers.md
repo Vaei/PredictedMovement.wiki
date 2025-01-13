@@ -33,3 +33,9 @@ int32 AModifierCharacter::GetNumBoostsByLevel(EBoost BoostLevel) const
 ```
 
 TODO can use for single activation only without levels but better to use compressed flags set MaxModifiers to 0 TODO
+
+# Client Authority
+
+TODO Explain why it exists and how its implemented
+
+TODO Explain that you will see de-syncs because we de-sync to send snare, however our position itself does not snap/de-sync
