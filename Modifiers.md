@@ -10,6 +10,51 @@
 
 # TODO Enum Level vs FGameplayTag Level
 
+## ModifierMovement
+
+Add enum pertaining to each modifier type, e.g.:
+```cpp
+enum class EBoostLevel : uint8
+{
+    None,
+    Level1,
+    Level2,
+}
+```
+
+Change:
+```cpp
+const FGameplayTag& GetBoostLevel() const
+{
+	return Boost.GetModifierLevel();
+}
+```
+To:
+```cpp
+EBoostLevel GetBoostLevel() const
+{
+	return Boost.GetModifierLevel<EBoostLevel>();
+}
+```
+
+Remove:
+```cpp
+// Init boost levels
+Boost.ModifierLevelTags.AddTagFast(FModifierTags::Modifier_Type_Buff_Boost_25);			// 1.25x Speed Boost
+Boost.ModifierLevelTags.AddTagFast(FModifierTags::Modifier_Type_Buff_Boost_50); 		// 1.50x Speed Boost
+Boost.ModifierLevelTags.AddTagFast(FModifierTags::Modifier_Type_Buff_Boost_75); 		// 1.75x Speed Boost
+
+BoostLevels.Add(FModifierTags::Modifier_Type_Buff_Boost_25, { 1.25f });
+BoostLevels.Add(FModifierTags::Modifier_Type_Buff_Boost_50, { 1.50f });
+BoostLevels.Add(FModifierTags::Modifier_Type_Buff_Boost_75, { 1.75f });
+```
+Add:
+Properties for your enum levels, e.g.:
+```cpp
+UPROPERTY(Category="Character Movement: Walking", EditAnywhere, BlueprintReadWrite)
+FMovementModifierParams BoostLevel1;
+```
+
 ![image](https://github.com/user-attachments/assets/c0d57644-79be-4d0d-ad1d-91496e906e3e)
 
 
