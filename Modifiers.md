@@ -12,6 +12,13 @@
 
 ## ModifierMovement
 
+Using gameplay tags requires looking up gameplay tags from a `TArray<FGameplayTag>`, whereas an enum doesn't require any lookup. It is unlikely this has any meaningful performance impact, however it is currently unmeasured.
+
+Using gameplay tags allows designers to add or remove levels themselves, whereas using an enum requires it to be declared in C++.
+
+> [!TIP]
+> In a large production project we opted for enum levels to ensure cohesiveness and require a discussion around changing levels. It helped keep things clean. In a smaller or solo project being able to rapidly add/remove tags has a lot of potential also.
+
 Add enum pertaining to each modifier type, e.g.:
 ```cpp
 enum class EBoostLevel : uint8
