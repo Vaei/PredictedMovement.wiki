@@ -77,13 +77,13 @@ _This is a rewrite of the explanation provided by Cedric eXi_
 
 ### Delayed Moves
 
-Even if we prevent combining of these moves, they will still be delayed, which results in de-sync regardless if we attempt anything time sensitive, e.g. modifying Velocity during `OnStartSprinting()`.
+With more complex predicted movement abilities, even if we prevent combining of these moves, they can still be delayed, which results in de-sync regardless if we attempt anything time sensitive, e.g. modifying Velocity during `OnStart()`. Our sprint implementation is simple and does not require this.
 
 To counter this, we need to check if our data changed over the course of the move.
 
 And to check if it changed over the course of a move, we need to save the Start and End.
 
-Where you store the current state, e.g. `bIsSprinting`, add an end state of the same type, e.g. `bEndIsSprinting`.
+This means we need a Start and End state stored in the SavedMove, e.g. `bIsSomething`, and `bEndIsSomething`. We cache the state of `bIsSomething` in `PrepMoveFor()`, however the modifiers don't do this, they have a more complex use-case so it is not always the correct answer.
 
 #### Post Update
 
@@ -91,16 +91,16 @@ This is where we store the End property and also check if we further need to pre
 
 Example:
 ```cpp
-void FSavedMove_Character_Sprint::PostUpdate(ACharacter* C, EPostUpdateMode PostUpdateMode)
+void FSavedMove_Character_Something::PostUpdate(ACharacter* C, EPostUpdateMode PostUpdateMode)
 {
-	if (ASprintCharacter* SprintCharacter = CastChecked<ASprintCharacter>(C))
+	if (ASomethingCharacter* SomethingCharacter = CastChecked<ASomethingCharacter>(C))
 	{
-		bEndIsSprinting = SprintCharacter->bIsSprinting;
+		bEndIsSomething = SomethingCharacter->bIsSomething;
 	}
 
 	if (PostUpdateMode == PostUpdate_Record)
 	{
-		if (bIsSprinting != bEndIsSprinting)
+		if (bIsSomething != bEndIsSomething)
 		{
 			bForceNoCombine = true;
 		}
@@ -115,11 +115,11 @@ void FSavedMove_Character_Sprint::PostUpdate(ACharacter* C, EPostUpdateMode Post
 Here we do a simple check to see if it has changed
 
 ```cpp
-bool USprintMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
+bool USomethingMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
 {
-	const TSharedPtr<FSavedMove_Character_Sprint>& SavedMove = StaticCastSharedPtr<FSavedMove_Character_Sprint>(NewMove);
+	const TSharedPtr<FSavedMove_Character_Something>& SavedMove = StaticCastSharedPtr<FSavedMove_Character_Something>(NewMove);
 
-	if (SavedMove->bIsSprinting != SavedMove->bEndIsSprinting)
+	if (SavedMove->bIsSomething != SavedMove->bEndIsSomething)
 	{
 		return false;
 	}
@@ -129,7 +129,7 @@ bool USprintMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
 ```
 
 > [!NOTE]
-> So long as you replace these six functions, the remainder of the predicted movement code can be identical to using compressed flags!
+> So long as you replace these 4/6 functions, the remainder of the predicted movement code can be identical to using compressed flags!
 
 ## What else can Move Containers do?
 
