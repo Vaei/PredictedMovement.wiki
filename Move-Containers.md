@@ -75,8 +75,59 @@ bWantsToSprint = Cast<ASprintCharacter>(C)->GetSprintCharacterMovement()->bWants
 
 _This is a rewrite of the explanation provided by Cedric eXi_
 
+### Delayed Moves
+
+Even if we prevent combining of these moves, they will still be delayed, which results in de-sync regardless if we attempt anything time sensitive, e.g. modifying Velocity during `OnStartSprinting()`.
+
+To counter this, we need to check if our data changed over the course of the move.
+
+And to check if it changed over the course of a move, we need to save the Start and End.
+
+Where you store the current state, e.g. `bIsSprinting`, add an end state of the same type, e.g. `bEndIsSprinting`.
+
+#### Post Update
+
+This is where we store the End property and also check if we further need to prevent move combining.
+
+Example:
+```cpp
+void FSavedMove_Character_Sprint::PostUpdate(ACharacter* C, EPostUpdateMode PostUpdateMode)
+{
+	if (ASprintCharacter* SprintCharacter = CastChecked<ASprintCharacter>(C))
+	{
+		bEndIsSprinting = SprintCharacter->bIsSprinting;
+	}
+
+	if (PostUpdateMode == PostUpdate_Record)
+	{
+		if (bIsSprinting != bEndIsSprinting)
+		{
+			bForceNoCombine = true;
+		}
+	}
+	
+	Super::PostUpdate(C, PostUpdateMode);
+}
+```
+
+#### Can Delay Sending Move
+
+Here we do a simple check to see if it has changed
+
+bool USprintMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
+{
+	const TSharedPtr<FSavedMove_Character_Sprint>& SavedMove = StaticCastSharedPtr<FSavedMove_Character_Sprint>(NewMove);
+
+	if (SavedMove->bIsSprinting != SavedMove->bEndIsSprinting)
+	{
+		return false;
+	}
+
+	return Super::CanDelaySendingMove(NewMove);
+}
+
 > [!NOTE]
-> So long as you replace these four functions, the remainder of the predicted movement code can be identical to using compressed flags!
+> So long as you replace these six functions, the remainder of the predicted movement code can be identical to using compressed flags!
 
 ## What else can Move Containers do?
 
