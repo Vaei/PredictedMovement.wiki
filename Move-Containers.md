@@ -114,6 +114,7 @@ void FSavedMove_Character_Sprint::PostUpdate(ACharacter* C, EPostUpdateMode Post
 
 Here we do a simple check to see if it has changed
 
+```cpp
 bool USprintMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
 {
 	const TSharedPtr<FSavedMove_Character_Sprint>& SavedMove = StaticCastSharedPtr<FSavedMove_Character_Sprint>(NewMove);
@@ -125,6 +126,7 @@ bool USprintMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
 
 	return Super::CanDelaySendingMove(NewMove);
 }
+```
 
 > [!NOTE]
 > So long as you replace these six functions, the remainder of the predicted movement code can be identical to using compressed flags!
