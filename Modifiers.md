@@ -8,6 +8,8 @@
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 # TODO External vs Predicted
 
+# TODO Predicted + External Combined
+
 # TODO Enum Level vs FGameplayTag Level
 
 ## ModifierMovement
