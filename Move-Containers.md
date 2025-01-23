@@ -81,6 +81,7 @@ With more complex predicted movement abilities, even if we prevent combining of 
 
 > [!CAUTION]
 > More work is required to investigate when and why delayed move implementation is required
+> <br>This section may change in the future!
 
 To counter this, we need to check if our data changed over the course of the move.
 
