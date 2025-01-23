@@ -79,6 +79,9 @@ _This is a rewrite of the explanation provided by Cedric eXi_
 
 With more complex predicted movement abilities, even if we prevent combining of these moves, they can still be delayed, which results in de-sync regardless if we attempt anything time sensitive, e.g. modifying Velocity during `OnStart()`. Our sprint implementation is simple and does not require this.
 
+> [!CAUTION]
+> More work is required to investigate when and why delayed move implementation is required
+
 To counter this, we need to check if our data changed over the course of the move.
 
 And to check if it changed over the course of a move, we need to save the Start and End.
