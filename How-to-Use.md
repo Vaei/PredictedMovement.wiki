@@ -3,7 +3,10 @@
 > [!IMPORTANT]
 > There are multiple ways to make use of the Predicted Movement repo
 
-# Methods
+> [!TIP]
+> Every movement ability is a combination of `ACharacter` and `UCharacterMovementComponent`
+
+# Usage Methods
 
 ## Blueprint
 
