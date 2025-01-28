@@ -6,9 +6,19 @@
 
 <br><br><br><br><br><br><br><br><br>
 
+# Activating Modifiers
+
+Simply call `Boost()` / `RemoveBoost()`, `SlowFall()` / `RemoveSlowFall()`, `Snare()` / `RemoveSnare()` on `AModifierCharacter` and supply the desired level.
+
 # Local Predicted vs Server Initiated
 
-# TODO Predicted + External Combined
+If we apply a modifier to ourselves via input or from walking into a trigger volume that exists in the world, then we can active the modifier as local predicted. This means we won't experience any unexpected de-sync.
+
+If someone else applies a modifier to ourselves, or it's from a non-predicted event, then it must be applied by the server and is sent as a correction to the client it was applied to, in other words.
+
+Generally Boost and SlowFall are Local Predicted and Snare is Server Initiated, as Snare stems from a damage event that would be calculated on the server only and not predicted.
+
+However, there are exceptions to this, for example casting SlowFall spell on another player or an AoE Boost spell, in that case Server Initiated implementations would be required. These are not included for you; they would be a duplicate of Snare, and you would want to override the get level functions to factor in both types. This is extremely advanced C++ implementation only.
 
 # Enum Level vs FGameplayTag Level
 
