@@ -9,3 +9,5 @@ PredictedMovement was started as a community-based project to teach the implemen
 Browse this Wiki using the sidebar to learn how to make use of PredictedMovement.
 
 _A huge thanks to Cedric 'eXi' Neukirchen who provided a lot of information and assistance and predicted workflows that this repository makes use of. And also to vori for his assistance and wisdom._
+
+[About the Author](https://vaei.github.io/)
