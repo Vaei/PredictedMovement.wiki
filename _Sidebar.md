@@ -12,3 +12,5 @@
 * [Stamina](https://github.com/Vaei/PredictedMovement/wiki/Stamina)
 * [Modifiers](https://github.com/Vaei/PredictedMovement/wiki/Modifiers)
 * [Strafe](https://github.com/Vaei/PredictedMovement/wiki/Strafe)
+* [Sprint](https://github.com/Vaei/PredictedMovement/wiki/Sprint)
+* [Prone](https://github.com/Vaei/PredictedMovement/wiki/Prone)
