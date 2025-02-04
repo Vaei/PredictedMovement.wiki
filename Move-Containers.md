@@ -139,9 +139,12 @@ bool USomethingMovement::CanDelaySendingMove(const FSavedMovePtr& NewMove)
 
 A lot!
 
-Such as having the _server_ send the _client_ data by using `FCharacterMoveResponseDataContainer::ServerFillResponseData()` and implementing the matching `Serialize()`, and the client receives this in `UCharacterMovementComponent::ClientHandleMoveResponse()`
+Such as having the _server_ send the _client_ data by using `FCharacterMoveResponseDataContainer::ServerFillResponseData()` and implementing the matching `Serialize()`, and the client receives this in `UCharacterMovementComponent::OnClientCorrectionReceived()`
 
 You can further use `UCharacterMovementComponent::ServerCheckClientError()` to compare the difference between _server_ and _client_ and force a net correction by returning true if it differs -- I do this for Snares which can be applied externally! Then you can handle the correction on the client in `UCharacterMovementComponent::ServerMoveHandleClientError()`
+
+> [!CAUTION]
+> Do not use `ClientHandleMoveResponse()` in lieu of `OnClientCorrectionReceived()`, it appears more correct because it has a MoveResponse passed in, and it doesn't require the ugly versioning pre-compiler macro, but it occurs at the wrong point in the execution, causing IsCorrection() to fail and introducing de-sync.
 
 > [!NOTE]
 > In the future the modifier branch will demonstrate the use of Snares and other modifiers :)
