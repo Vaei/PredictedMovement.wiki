@@ -7,6 +7,7 @@
 * [How to Use](https://github.com/Vaei/PredictedMovement/wiki/How-to-Use)
 * [Frequently Asked Questions](https://github.com/Vaei/PredictedMovement/wiki/Frequently-Asked-Questions)
 * [Move Containers](https://github.com/Vaei/PredictedMovement/wiki/Move-Containers)
+* [Merged Branch](https://github.com/Vaei/PredictedMovement/wiki/Merged-Branch)
 
 ## Predicted Abilities
 * [Stamina](https://github.com/Vaei/PredictedMovement/wiki/Stamina)
