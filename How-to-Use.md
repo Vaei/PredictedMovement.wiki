@@ -8,7 +8,7 @@
 
 # Usage Methods
 
-## Blueprint & C++
+## Blueprint and C++
 
 ### Single-CMC Branch
 
