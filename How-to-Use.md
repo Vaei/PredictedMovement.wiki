@@ -10,12 +10,12 @@
 
 ## Blueprint
 
-### Merged Branch
+### Single-CMC Branch
 
 > [!NOTE]
 > The purpose of this branch is to make PredictedMovement available to new users who are not familiar with C++
 
-There is a `merged` branch provided for you. This branch contains Prone, Stamina, Sprint, and the Modifiers: Boost, SlowFall, Snare.
+There is a `single-cmc` branch provided for you. This branch contains Prone, Stamina, Sprint, and the Modifiers: Boost, SlowFall, Snare.
 
 If further modifiers or movement abilities are required, then C++ methods below must be used.
 
