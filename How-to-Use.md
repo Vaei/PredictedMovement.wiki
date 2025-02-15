@@ -8,7 +8,7 @@
 
 # Usage Methods
 
-## Blueprint
+## Blueprint & C++
 
 ### Single-CMC Branch
 
@@ -32,7 +32,7 @@ Use `git clone -b single-cmc https://github.com/Vaei/PredictedMovement.git` to g
 
 You can clone the `main` branch and make use of a single `ACharacter` and `UCharacterMovementComponent` combination without any C++ modification required.
 
-## C++
+## C++ Only
 
 ### Merged Fork
 
