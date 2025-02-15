@@ -12,6 +12,9 @@
 
 ### Single-CMC Branch
 
+> [!CAUTION]
+> This branch does not exist yet, coming for 2.0.0
+
 > [!NOTE]
 > The purpose of this branch is to make PredictedMovement available to new users who are not familiar with C++
 
