@@ -9,7 +9,7 @@
 
 Client Authority was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
 
-Because the client cannot reasonably predict a damage event from an attack, when receiving the snare (etc.), they experience significant de-sync. They rubber-band; their location gets pulled back into the past where that effect was applied.
+Because the client cannot reasonably predict receiving damage or the resulting effects, when receiving the snare (etc.), they experience significant de-sync. They rubber-band; their location gets pulled back into the past where that effect was applied.
 
 This means for a player who is actively being attacked, especially by multiple players, being snared or rooted or knocked back means that their already one-sided experience is _so much worse_ due to the constant de-sync.
 
