@@ -1,7 +1,8 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> PredictedMovement contains a `GrantClientAuthority()` node that will give the client a partial location authority
+> PredictedMovement contains a `GrantClientAuthority()` node
+> <br>This grants a partial location authority _only_
 > <br>Use this to iron out any de-sync that you cannot reasonably solve via Client-Side Prediction
 
 # What is Client Authority
