@@ -7,7 +7,7 @@
 
 # Partial Client Location Authority
 
-This system was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
+**This system was spawned as the answer to a problem:** Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
 
 Because the client cannot reasonably predict receiving damage or the resulting effects, when receiving the snare (etc.), they experience significant de-sync. They rubber-band; their location gets pulled back into the past where that effect was applied.
 
@@ -17,7 +17,7 @@ This means for a player who is actively being attacked, especially by multiple p
 
 `UCharacterMovementComponent` has `bServerAcceptClientAuthoritativePosition` and the matching function `ServerShouldUseAuthoritativePosition()` built-in.
 
-This is a lie. A trap. What it really means when `true` is that the server will assume the client's location, and also not send any corrections at all, of any nature. It will not send any data from the server at all. It will not even tell the client they have been snared!
+This is a lie. A trap. What it really means when `true` is that the server will assume the client's location, and also not send any corrections. It will not send any data from the server at all. It will not even tell the client they have been snared!
 
 This would also enable cheaters to use any application of movement-affecting effect to teleport anywhere they want. That's no good.
 
