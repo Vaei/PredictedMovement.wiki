@@ -1,7 +1,7 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/PredictedMovement/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> This is largely irrelevant to Blueprint users on the `flat` branch
+> This is largely irrelevant to Blueprint users on the `single-cmc` branch
 
 Add a void `CalcStamina(float DeltaTime)` function to your `UCharacterMovementComponent` and call it before Super after
 overriding `CalcVelocity`.
