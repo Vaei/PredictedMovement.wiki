@@ -7,7 +7,7 @@
 
 # What is Client Authority
 
-Client Authority was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a Snare, or Root effect, or stun, or causes a knockback.
+Client Authority was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
 
 Because the client cannot reasonably predict a damage event from an attack, when receiving the snare (etc.), they experience significant de-sync. They rubber-band; their location gets pulled back into the past where that effect was applied.
 
