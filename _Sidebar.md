@@ -9,9 +9,12 @@
 * [Move Containers](https://github.com/Vaei/PredictedMovement/wiki/Move-Containers)
 * [Single-CMC Branch](https://github.com/Vaei/PredictedMovement/wiki/Single‐CMC-Branch)
 
+## Predicted Systems
+* [Modifiers](https://github.com/Vaei/PredictedMovement/wiki/Modifiers)
+* [Client Authority](https://github.com/Vaei/PredictedMovement/wiki/Client-Authority)
+
 ## Predicted Abilities
 * [Stamina](https://github.com/Vaei/PredictedMovement/wiki/Stamina)
-* [Modifiers](https://github.com/Vaei/PredictedMovement/wiki/Modifiers)
 * [Strafe](https://github.com/Vaei/PredictedMovement/wiki/Strafe)
 * [Sprint](https://github.com/Vaei/PredictedMovement/wiki/Sprint)
 * [Prone](https://github.com/Vaei/PredictedMovement/wiki/Prone)
