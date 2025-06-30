@@ -71,7 +71,7 @@ Another example could be a player, with a mage-type class, casting a slow fall-t
 
 > [!CAUTION]
 > `single-cmc` includes Boost, Haste, Slow, Snare, SlowFall and this is intended to cover the needs of most projects.
-> <br>Adding modifiers is not a simple process and is only for intermediate or advanced users. If you think of modifiers that would be well-suited to most projects then raise an issue and request it.
+> <br>Adding modifiers is not a simple process and is only for intermediate or advanced users and is C++ only. If you think of modifiers that would be well-suited to most projects then raise an issue and request it.
 
 Adding your own modifier requires forking or extending the plugin.
 
