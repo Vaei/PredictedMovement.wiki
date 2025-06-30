@@ -4,7 +4,8 @@
 > `single-cmc` offers `APredictedCharacter` and `UPredictedCharacterMovement`
 > <br>This branch is suitable for both C++ and BP users
 
-This branch combines all of the movement abilities found in the `main` branch into a single CMC/Character combo and includes demo content in the plugin's content folder.
+> [!NOTE]
+> This branch combines all of the movement abilities found in the `main` branch into a single CMC/Character combo and includes demo content in the plugin's content folder.
 
 > [!TIP]
 > The plugin's content folder has Demo content available for you
