@@ -88,4 +88,6 @@ Scales Gravity and Air Control.
 
 # Partial Client Location Authority
 
+`GrantClientAuthority()`
+
 [Learn about this system here](https://github.com/Vaei/PredictedMovement/wiki/Client-Authority)
