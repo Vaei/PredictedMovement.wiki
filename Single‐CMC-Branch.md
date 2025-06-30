@@ -6,6 +6,10 @@
 
 This branch combines all of the movement abilities found in the `main` branch into a single CMC/Character combo and includes demo content in the plugin's content folder.
 
+> [!TIP]
+> The plugin's content folder has Demo content available for you
+> <br>Open PredictedDemoMap and Play-In-Editor
+
 # Included Features
 
 Most of the Character's relevant functions, nodes, events can be previewed in the image:
