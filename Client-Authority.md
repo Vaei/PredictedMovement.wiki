@@ -5,17 +5,23 @@
 > <br>This grants a partial location authority _only_
 > <br>Use this to iron out any de-sync that you cannot reasonably solve via Client-Side Prediction
 
-# What is Client Authority
+# Partial Client Location Authority
 
-Client Authority was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
+This system was spawned as the answer to a problem: Our attack, which registers only on the server, inflicts a snare, or root, or stun, or causes a knockback.
 
 Because the client cannot reasonably predict receiving damage or the resulting effects, when receiving the snare (etc.), they experience significant de-sync. They rubber-band; their location gets pulled back into the past where that effect was applied.
 
 This means for a player who is actively being attacked, especially by multiple players, being snared or rooted or knocked back means that their already one-sided experience is _so much worse_ due to the constant de-sync.
 
-`UCharacterMovementComponent` has `bServerAcceptClientAuthoritativePosition` and the matching function `ServerShouldUseAuthoritativePosition()` built-in: This is a lie. A trap. What it really means when you return `true` is that the server will assume the client's location, and also not send any corrections at all, of any nature. It will not send any data from the server at all. It will not even tell the client they have been snared!
+## Built-In Client Authority
 
-Furthermore, this would enable cheaters to use any application of movement-affecting effect to teleport anywhere they want. That's no good.
+`UCharacterMovementComponent` has `bServerAcceptClientAuthoritativePosition` and the matching function `ServerShouldUseAuthoritativePosition()` built-in.
+
+This is a lie. A trap. What it really means when `true` is that the server will assume the client's location, and also not send any corrections at all, of any nature. It will not send any data from the server at all. It will not even tell the client they have been snared!
+
+This would also enable cheaters to use any application of movement-affecting effect to teleport anywhere they want. That's no good.
+
+## The Answer
 
 What we want to do, and what this Client Authority system does is:
 1. Allows external calls to `GrantClientAuthority()`
