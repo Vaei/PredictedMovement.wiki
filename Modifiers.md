@@ -46,16 +46,6 @@ Each modifier has an `EModifierLevelMethod` parameter with the following options
 
 `Average` will take each active level and average it out. If you have 1x `Boost.Level1` and 2x `Boost.Level4` applied, the result will be `Boost.Level3`.
 
-## Adding Your Own Modifiers
-
-> [!NOTE]
-> `single-cmc` includes Boost, Haste, Slow, Snare, SlowFall and this is intended to cover the needs of most projects.
-> Adding modifiers is not a simple process and is only for intermediate or advanced users. If you think of modifiers that would be well-suited to most projects then raise an issue and request it.
-
-Adding your own modifier requires forking or extending the plugin.
-
-From there, identify the closest included modifier and duplicate it throughout both the movement component and character. Don't miss _anything_ or it won't work properly!
-
 ## Net Types
 
 ### Local Predicted
@@ -75,3 +65,14 @@ This is something that cannot be predicted, such as receiving damage from the se
 This will result in de-sync, but you can [use the included client authority system](https://github.com/Vaei/PredictedMovement/wiki/Client-Authority) to mask it so the player doesn't feel it.
 
 Another example could be a player, with a mage-type class, casting a slow fall-type spell on another player.
+
+
+## Adding Your Own Modifiers
+
+> [!CAUTION]
+> `single-cmc` includes Boost, Haste, Slow, Snare, SlowFall and this is intended to cover the needs of most projects.
+> <br>Adding modifiers is not a simple process and is only for intermediate or advanced users. If you think of modifiers that would be well-suited to most projects then raise an issue and request it.
+
+Adding your own modifier requires forking or extending the plugin.
+
+From there, identify the closest included modifier and duplicate it throughout both the movement component and character. Don't miss _anything_ or it won't work properly!
