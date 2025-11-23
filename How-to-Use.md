@@ -29,9 +29,6 @@ When you load your project, open the Plugins window ( `Edit` ➜ `Plugins` ), an
 > This is the recommended method
 > <br>The plugin needs to be added to your project, and not the engine
 
-> [!WARNING]
-> Do not download as a zip, or you will not receive content
-
 > [!CAUTION]
 > Your project will need to be compiled, so it needs to be a code project
 
@@ -40,6 +37,8 @@ Create a Plugins folder in your project directory if it does not already exist.
 For `main` with separated movement abilities: Use `git clone https://github.com/Vaei/PredictedMovement.git` and clone it into this `Plugins` folder.
 
 For `single-cmc` with a complete character: Use `git clone -b single-cmc https://github.com/Vaei/PredictedMovement.git` and clone it into this `Plugins` folder.
+
+If you want Demo Content for `single-cmc` then Download Content from [Releases](https://github.com/Vaei/PredictedMovement/releases/tag/release) and unzip to the plugin's Content directory.
 
 Right click your .uproject (not the .uplugin) and `Generate Visual Studio project files`.
 
