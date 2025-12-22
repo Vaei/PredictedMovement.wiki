@@ -16,8 +16,8 @@
 
 Download the version that corresponds to the engine version you are using.
 
-[Download for 5.6](https://drive.google.com/file/d/13Lkw_DURrUz5lykPwJyc_52anp6e-_Vg/view?usp=sharing) or 
-[Download for 5.5](https://drive.google.com/file/d/1-knjHfh6Rh-m8Gf7F-Dw9IWa5zXnFX5A/view?usp=sharing)
+[Download for 5.7](https://drive.google.com/file/d/1UKrPBnYUiSvZ665wRmHrpRBL-l4NmEXG/view?usp=sharing) or 
+[Download for 5.6](https://drive.google.com/file/d/13Lkw_DURrUz5lykPwJyc_52anp6e-_Vg/view?usp=sharing)
 
 Create a `Plugins` folder in your project directory, or you can create it in your Engine's `Plugins\Marketplace` folder if you would prefer to install to the engine instead. Extract the plugin from the zip file into this folder.
 
